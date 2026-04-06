@@ -16,3 +16,16 @@ public class UserController {
     public String loginpage(){
         return "login";
     }
+
+    @PostMapping("/login")
+    public String login(@RequestParam String username,
+                        @RequestParam String password,
+                        Model model) {
+
+        if (username.equals(USERNAME) && password.equals(PASSWORD)) {
+            return "home";
+        } else {
+            model.addAttribute("error", "Username atau password salah");
+            return "login";
+        }
+    }
